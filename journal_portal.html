@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Journal of Applied Sciences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A4A;
+    --ink-soft:#3A4A6B;
+    --paper:#EEF0F3;
+    --paper-card:#FFFFFF;
+    --brass:#B8862E;
+    --brass-soft:#E8D9B8;
+    --burgundy:#7A2E2E;
+    --teal:#2F6F6F;
+    --text:#26272B;
+    --text-mute:#5B5F6B;
+    --rule:#D3D7DE;
+    --font-display:'Source Serif 4', Georgia, serif;
+    --font-body:'Source Sans 3', -apple-system, sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+  }
+  a{color:var(--teal);}
+
+  /* ===== Running head / masthead ===== */
+  .running-head{
+    background:var(--ink);
+    color:#CBD4E6;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:.04em;
+    padding:6px 24px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:4px;
+  }
+  .masthead{
+    background:var(--ink);
+    color:#fff;
+    padding:36px 24px 28px;
+    text-align:center;
+    border-bottom:4px solid var(--brass);
+  }
+  .masthead h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.1rem,5vw,3.2rem);
+    margin:0 0 6px;
+    letter-spacing:.01em;
+  }
+  .masthead .tagline{
+    font-style:italic;
+    color:var(--brass-soft);
+    font-size:1.02rem;
+    margin:0;
+  }
+  .masthead .issn{
+    margin-top:12px;
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    color:#8FA0C4;
+  }
+
+  /* ===== Nav ===== */
+  nav{
+    background:var(--paper-card);
+    border-bottom:1px solid var(--rule);
+    position:sticky;
+    top:0;
+    z-index:50;
+    box-shadow:0 1px 0 rgba(0,0,0,0.03);
+  }
+  .nav-inner{
+    max-width:1120px;
+    margin:0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  nav button{
+    appearance:none;
+    background:none;
+    border:none;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:.86rem;
+    letter-spacing:.02em;
+    color:var(--ink-soft);
+    padding:16px 18px;
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+    text-transform:uppercase;
+  }
+  nav button:hover{color:var(--ink);}
+  nav button:focus-visible{outline:2px solid var(--brass); outline-offset:-2px;}
+  nav button.active{
+    color:var(--ink);
+    border-bottom-color:var(--brass);
+  }
+
+  main{max-width:1120px; margin:0 auto; padding:44px 24px 80px;}
+  .page{display:none; animation:fade .35s ease;}
+  .page.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  h2.section-title{
+    font-family:var(--font-display);
+    font-size:1.9rem;
+    color:var(--ink);
+    margin:0 0 6px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .kicker{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.08em;
+    color:var(--brass);
+    text-transform:uppercase;
+    margin:0 0 8px;
+  }
+  .section-sub{color:var(--text-mute); margin:0 0 28px; max-width:70ch;}
+  hr.rule{border:none; border-top:1px solid var(--rule); margin:32px 0;}
+
+  /* ===== Home hero ===== */
+  .hero{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:36px;
+    align-items:start;
+    padding-bottom:36px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:36px;
+  }
+  @media (max-width:760px){.hero{grid-template-columns:1fr;}}
+  .hero h2{
+    font-family:var(--font-display);
+    font-size:clamp(1.6rem,3.2vw,2.3rem);
+    color:var(--ink);
+    line-height:1.25;
+    margin:0 0 14px;
+  }
+  .hero p{color:var(--text-mute); max-width:60ch;}
+  .btn{
+    display:inline-block;
+    background:var(--ink);
+    color:#fff;
+    font-weight:600;
+    font-size:.88rem;
+    padding:12px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    border:1px solid var(--ink);
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .btn:hover{background:var(--ink-soft);}
+  .btn.outline{
+    background:transparent;
+    color:var(--ink);
+  }
+  .btn.brass{background:var(--brass); border-color:var(--brass); color:#241a06;}
+  .btn.brass:hover{background:#a5771f;}
+
+  .stat-card{
+    background:var(--paper-card);
+    border:1px solid var(--rule);
+    padding:22px;
+  }
+  .stat-card dl{display:grid; grid-template-columns:1fr auto; gap:10px 12px; margin:0;}
+  .stat-card dt{color:var(--text-mute); font-size:.86rem;}
+  .stat-card dd{margin:0; font-family:var(--font-mono); font-weight:600; color:var(--ink); text-align:right;}
+
+  /* Table of contents (current issue) */
+  .toc-item{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:16px;
+    padding:18px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .toc-item:first-of-type{border-top:1px solid var(--rule);}
+  .toc-num{font-family:var(--font-mono); color:var(--brass); font-weight:600;}
+  .toc-item h4{margin:0 0 4px; font-family:var(--font-display); font-size:1.08rem; color:var(--ink);}
+  .toc-item p{margin:0; color:var(--text-mute); font-size:.9rem;}
+  .toc-meta{font-family:var(--font-mono); font-size:.74rem; color:var(--text-mute); margin-top:6px; display:block;}
+
+  /* Guidelines / rules numbered clauses */
+  .clause{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:18px;
+    padding:20px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .clause .tag{
+    font-family:var(--font-mono);
+    color:var(--paper);
+    background:var(--ink);
+    font-size:.78rem;
+    font-weight:600;
+    height:32px;
+    width:56px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .clause.warn .tag{background:var(--burgundy);}
+  .clause h4{margin:0 0 6px; color:var(--ink); font-family:var(--font-display); font-size:1.1rem;}
+  .clause p{margin:0 0 6px; color:var(--text);}
+  .clause ul{margin:8px 0 0; padding-left:18px; color:var(--text);}
+  .clause ul li{margin-bottom:4px;}
+
+  /* Cards grid */
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:820px){.grid-3{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.grid-3{grid-template-columns:1fr;}}
+  .card{background:var(--paper-card); border:1px solid var(--rule); padding:20px;}
+  .card h4{margin:0 0 6px; font-family:var(--font-display); color:var(--ink); font-size:1.05rem;}
+  .card p{margin:0; color:var(--text-mute); font-size:.9rem;}
+
+  /* Editorial board */
+  .board-member{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:16px;
+    padding:18px 0;
+    border-bottom:1px solid var(--rule);
+    align-items:flex-start;
+  }
+  .avatar{
+    width:52px; height:52px; border-radius:50%;
+    background:var(--brass-soft);
+    color:var(--ink);
+    font-family:var(--font-display);
+    font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem;
+  }
+  .board-member h4{margin:0; color:var(--ink); font-family:var(--font-display); font-size:1.05rem;}
+  .board-member .role{color:var(--brass); font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.03em;}
+  .board-member p{margin:4px 0 0; color:var(--text-mute); font-size:.88rem;}
+
+  /* Submission steps */
+  .steps{counter-reset:step;}
+  .step{
+    display:grid;
+    grid-template-columns:40px 1fr;
+    gap:16px;
+    padding:16px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .step .n{
+    counter-increment:step;
+    font-family:var(--font-display);
+    font-weight:700;
+    color:var(--brass);
+    font-size:1.4rem;
+  }
+  .step .n::before{content:counter(step);}
+  .step h4{margin:0 0 4px; color:var(--ink); font-family:var(--font-display);}
+  .step p{margin:0; color:var(--text-mute); font-size:.92rem;}
+
+  /* Form */
+  form.stamp-form{background:var(--paper-card); border:1px solid var(--rule); padding:26px; max-width:640px;}
+  form.stamp-form label{display:block; font-size:.82rem; font-weight:600; color:var(--ink-soft); margin:14px 0 6px;}
+  form.stamp-form label:first-child{margin-top:0;}
+  form.stamp-form input, form.stamp-form select, form.stamp-form textarea{
+    width:100%; padding:10px 12px; border:1px solid var(--rule); background:var(--paper); font-family:var(--font-body); font-size:.92rem; color:var(--text);
+  }
+  form.stamp-form textarea{min-height:100px; resize:vertical;}
+  form.stamp-form .btn{margin-top:18px;}
+
+  /* Archive */
+  .archive-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 0; border-bottom:1px solid var(--rule); flex-wrap:wrap; gap:8px;
+  }
+  .archive-row .vol{font-family:var(--font-display); color:var(--ink); font-size:1.05rem;}
+  .archive-row .meta{font-family:var(--font-mono); font-size:.78rem; color:var(--text-mute);}
+
+  /* Contact */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  @media (max-width:720px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-card{background:var(--paper-card); border:1px solid var(--rule); padding:20px; margin-bottom:14px;}
+  .contact-card h4{margin:0 0 6px; color:var(--ink); font-family:var(--font-display); font-size:1rem;}
+  .contact-card p{margin:0; color:var(--text-mute); font-size:.9rem;}
+
+  /* Colophon footer */
+  footer{
+    background:var(--ink);
+    color:#9FADCB;
+    padding:32px 24px;
+    font-size:.82rem;
+    text-align:center;
+  }
+  footer strong{color:#fff;}
+  footer .colophon{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    color:#6E7EA0;
+    margin-top:10px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .page{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="running-head">
+  <span>MERIDIAN JOURNAL OF APPLIED SCIENCES</span>
+  <span>VOL. 14, NO. 2 — JULY 2026 &nbsp;|&nbsp; ISSN 2589-3106</span>
+</div>
+
+<header class="masthead">
+  <h1>Meridian Journal of Applied Sciences</h1>
+  <p class="tagline">Peer-reviewed research at the intersection of theory and practice</p>
+  <p class="issn">Published quarterly &nbsp;·&nbsp; Open Access &nbsp;·&nbsp; Est. 2013</p>
+</header>
+
+<nav>
+  <div class="nav-inner" id="nav-inner">
+    <button data-page="home" class="active">Home</button>
+    <button data-page="about">About</button>
+    <button data-page="board">Editorial Board</button>
+    <button data-page="guidelines">Guidelines for Authors</button>
+    <button data-page="rules">Rules &amp; Regulations</button>
+    <button data-page="submission">Submission</button>
+    <button data-page="archives">Archives</button>
+    <button data-page="contact">Contact</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ================= HOME ================= -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <div>
+        <p class="kicker">Current Issue — Vol. 14, No. 2</p>
+        <h2>Call for Papers: Special Issue on Sustainable Systems Engineering</h2>
+        <p>The Meridian Journal of Applied Sciences publishes original research, review articles, and case studies across engineering, computing, and the physical sciences. We welcome submissions that demonstrate methodological rigor and practical relevance.</p>
+        <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn brass" onclick="showPage('submission')">Submit a Manuscript</button>
+          <button class="btn outline" onclick="showPage('guidelines')">Read Author Guidelines</button>
+        </div>
+      </div>
+      <div class="stat-card">
+        <p class="kicker" style="margin-bottom:14px;">At a Glance</p>
+        <dl>
+          <dt>Acceptance rate</dt><dd>28%</dd>
+          <dt>Median review time</dt><dd>6 weeks</dd>
+          <dt>Articles published (2025)</dt><dd>64</dd>
+          <dt>Indexed in</dt><dd>Scopus, DOAJ</dd>
+          <dt>Article processing charge</dt><dd>Waivable</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="kicker">In This Issue</p>
+    <h2 class="section-title">Table of Contents</h2>
+    <p class="section-sub">Six articles from this quarter's issue. Full texts are available to registered readers.</p>
+
+    <div class="toc-item">
+      <span class="toc-num">01</span>
+      <div>
+        <h4>Adaptive Load Balancing in Distributed Sensor Networks</h4>
+        <p>A comparative study of three scheduling heuristics under variable network load.</p>
+        <span class="toc-meta">R. Okafor, T. Lindqvist — pp. 112–129 — DOI 10.5555/mjas.2026.1402.01</span>
+      </div>
+    </div>
+    <div class="toc-item">
+      <span class="toc-num">02</span>
+      <div>
+        <h4>Lifecycle Emissions of Modular Construction: A Field Comparison</h4>
+        <p>Empirical emissions data from six modular housing projects across two climate zones.</p>
+        <span class="toc-meta">S. Devaraj — pp. 130–151 — DOI 10.5555/mjas.2026.1402.02</span>
+      </div>
+    </div>
+    <div class="toc-item">
+      <span class="toc-num">03</span>
+      <div>
+        <h4>Review: Advances in Low-Power Edge Inference (2020–2025)</h4>
+        <p>A systematic review of 84 papers on efficient on-device machine learning.</p>
+        <span class="toc-meta">M. Alvarez, J. Kim — pp. 152–178 — DOI 10.5555/mjas.2026.1402.03</span>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <button class="btn outline" onclick="showPage('archives')">View Past Issues →</button>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="page" id="about">
+    <p class="kicker">About</p>
+    <h2 class="section-title">About the Journal</h2>
+    <p class="section-sub">Scope, mission, and editorial policy at a glance.</p>
+
+    <p>The <em>Meridian Journal of Applied Sciences</em> (MJAS) is a quarterly, peer-reviewed, open-access journal publishing original research at the intersection of engineering, computing, and the applied physical sciences. Founded in 2013, the journal aims to bridge rigorous theoretical work with real-world implementation, and welcomes contributions from academic researchers, industry practitioners, and graduate scholars.</p>
+
+    <hr class="rule">
+
+    <div class="grid-3">
+      <div class="card">
+        <h4>Scope</h4>
+        <p>Systems engineering, applied computing, materials science, sustainable infrastructure, and interdisciplinary applied research.</p>
+      </div>
+      <div class="card">
+        <h4>Article Types</h4>
+        <p>Original research articles, review papers, technical notes, case studies, and short communications.</p>
+      </div>
+      <div class="card">
+        <h4>Publication Model</h4>
+        <p>Fully open access under CC BY 4.0. All articles are freely available on publication, with no reader-side fees.</p>
+      </div>
+      <div class="card">
+        <h4>Review Process</h4>
+        <p>Double-blind peer review by at least two independent reviewers, overseen by a handling editor.</p>
+      </div>
+      <div class="card">
+        <h4>Frequency</h4>
+        <p>Four issues per year, released in January, April, July, and October, plus periodic special issues.</p>
+      </div>
+      <div class="card">
+        <h4>Indexing</h4>
+        <p>Indexed in Scopus, DOAJ, and Google Scholar. Full archive is preserved via CLOCKSS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDITORIAL BOARD ================= -->
+  <section class="page" id="board">
+    <p class="kicker">People</p>
+    <h2 class="section-title">Editorial Board</h2>
+    <p class="section-sub">The board oversees editorial policy, reviewer assignment, and final publication decisions.</p>
+
+    <h4 style="color:var(--ink); font-family:var(--font-display); margin-top:24px;">Editor-in-Chief</h4>
+    <div class="board-member">
+      <div class="avatar">AR</div>
+      <div>
+        <h4>Dr. Anika Rao</h4>
+        <div class="role">Editor-in-Chief · Systems Engineering</div>
+        <p>Professor of Systems Engineering. Editor-in-Chief since 2019, overseeing editorial strategy and final acceptance decisions.</p>
+      </div>
+    </div>
+
+    <h4 style="color:var(--ink); font-family:var(--font-display); margin-top:24px;">Associate Editors</h4>
+    <div class="board-member">
+      <div class="avatar">DK</div>
+      <div>
+        <h4>Dr. Daniel Kessler</h4>
+        <div class="role">Associate Editor · Applied Computing</div>
+        <p>Handles submissions in machine learning, distributed systems, and computational methods.</p>
+      </div>
+    </div>
+    <div class="board-member">
+      <div class="avatar">PN</div>
+      <div>
+        <h4>Dr. Priya Nair</h4>
+        <div class="role">Associate Editor · Materials &amp; Sustainability</div>
+        <p>Handles submissions in materials science, sustainable infrastructure, and lifecycle analysis.</p>
+      </div>
+    </div>
+    <div class="board-member">
+      <div class="avatar">LF</div>
+      <div>
+        <h4>Dr. Lucas Ferreira</h4>
+        <div class="role">Associate Editor · Statistics &amp; Methods</div>
+        <p>Reviews methodology and statistical validity across all submitted manuscripts.</p>
+      </div>
+    </div>
+
+    <h4 style="color:var(--ink); font-family:var(--font-display); margin-top:24px;">Advisory Board</h4>
+    <div class="board-member">
+      <div class="avatar">MT</div>
+      <div>
+        <h4>Prof. Miriam Tesfaye</h4>
+        <div class="role">Advisory Board</div>
+        <p>Provides strategic guidance on journal scope and long-term direction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDELINES FOR AUTHORS ================= -->
+  <section class="page" id="guidelines">
+    <p class="kicker">For Authors</p>
+    <h2 class="section-title">Guidelines for Authors</h2>
+    <p class="section-sub">Please review these requirements carefully before submitting. Manuscripts that do not conform may be returned prior to review.</p>
+
+    <div class="clause">
+      <div class="tag">§1</div>
+      <div>
+        <h4>Manuscript Format</h4>
+        <p>Manuscripts must be submitted as a single Word (.docx) or LaTeX-generated PDF file, using 12-pt Times New Roman or equivalent, double-spaced, with 1-inch margins on A4 or Letter paper.</p>
+        <ul>
+          <li>Research articles: 4,000–8,000 words, excluding references</li>
+          <li>Review articles: up to 10,000 words</li>
+          <li>Technical notes / short communications: up to 3,000 words</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">§2</div>
+      <div>
+        <h4>Structure</h4>
+        <p>Manuscripts should follow the standard IMRaD structure: Title, Abstract (150–250 words), Keywords (4–6), Introduction, Methods, Results, Discussion, Conclusion, Acknowledgements, References, and Appendices where applicable.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">§3</div>
+      <div>
+        <h4>Referencing Style</h4>
+        <p>All citations and the reference list must follow APA 7th edition. In-text citations should use author–date format; every cited work must appear in the reference list and vice versa.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">§4</div>
+      <div>
+        <h4>Figures &amp; Tables</h4>
+        <p>Figures and tables should be numbered sequentially, captioned, and referenced in the text. Submit high-resolution images (minimum 300 dpi) as separate files at initial submission if possible.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">§5</div>
+      <div>
+        <h4>Title Page</h4>
+        <p>A separate title page must include the manuscript title, full author names and affiliations, corresponding author's email, and a brief author contribution statement. The main manuscript file must be anonymized for double-blind review.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">§6</div>
+      <div>
+        <h4>Supplementary Material</h4>
+        <p>Datasets, code, or extended appendices may be submitted as supplementary files and will be published alongside the accepted article where relevant.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">§7</div>
+      <div>
+        <h4>Language &amp; Proofreading</h4>
+        <p>Manuscripts must be submitted in clear, grammatical English. Non-native English speakers are encouraged to have their manuscript proofread before submission.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RULES & REGULATIONS ================= -->
+  <section class="page" id="rules">
+    <p class="kicker">Policy</p>
+    <h2 class="section-title">Rules &amp; Regulations</h2>
+    <p class="section-sub">Ethical standards and publication policies that apply to every submission, reviewer, and editor.</p>
+
+    <div class="clause warn">
+      <div class="tag">R1</div>
+      <div>
+        <h4>Originality &amp; Plagiarism</h4>
+        <p>Submitted work must be original and not under consideration elsewhere. All manuscripts are screened using plagiarism-detection software; a similarity index above 15% (excluding references) will result in immediate rejection.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">R2</div>
+      <div>
+        <h4>Authorship</h4>
+        <p>All listed authors must have made a substantial contribution to the work and approved the final manuscript. Adding, removing, or reordering authors after submission requires written consent from all parties.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">R3</div>
+      <div>
+        <h4>Peer Review Process</h4>
+        <p>All research and review articles undergo double-blind peer review by at least two independent reviewers. The handling editor makes the final decision based on reviewer recommendations and may request revisions before acceptance.</p>
+      </div>
+    </div>
+
+    <div class="clause warn">
+      <div class="tag">R4</div>
+      <div>
+        <h4>Conflicts of Interest</h4>
+        <p>Authors, reviewers, and editors must disclose any financial, professional, or personal relationships that could be perceived as influencing the work. Undisclosed conflicts discovered post-publication may result in a formal correction or retraction.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">R5</div>
+      <div>
+        <h4>Data &amp; Reproducibility</h4>
+        <p>Authors must be able to provide raw data supporting their findings upon reasonable request. Studies involving human or animal subjects must include a statement of ethical approval and informed consent.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">R6</div>
+      <div>
+        <h4>Copyright &amp; Licensing</h4>
+        <p>Accepted articles are published under a Creative Commons Attribution 4.0 (CC BY 4.0) license. Authors retain copyright and grant the journal a non-exclusive right to publish and distribute the work.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">R7</div>
+      <div>
+        <h4>Article Processing Charge</h4>
+        <p>An APC of $350 applies to accepted articles to support open-access publishing. Fee waivers are available for authors from low-income institutions on request; ability to pay never affects the editorial decision.</p>
+      </div>
+    </div>
+
+    <div class="clause warn">
+      <div class="tag">R8</div>
+      <div>
+        <h4>Retraction Policy</h4>
+        <p>The journal follows COPE (Committee on Publication Ethics) guidelines. Articles found to contain fabricated data, plagiarism, or undisclosed conflicts after publication will be formally retracted with a public notice.</p>
+      </div>
+    </div>
+
+    <div class="clause">
+      <div class="tag">R9</div>
+      <div>
+        <h4>Appeals</h4>
+        <p>Authors may appeal an editorial decision in writing within 30 days by contacting the Editor-in-Chief with a detailed rebuttal. Appeals are reviewed by an editor not involved in the original decision.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUBMISSION ================= -->
+  <section class="page" id="submission">
+    <p class="kicker">Submit</p>
+    <h2 class="section-title">Manuscript Submission</h2>
+    <p class="section-sub">Follow these steps to submit your manuscript for review.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n"></div>
+        <div><h4>Prepare your files</h4><p>Format your manuscript per the Guidelines for Authors, and prepare an anonymized manuscript plus a separate title page.</p></div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div><h4>Complete the submission form</h4><p>Fill in the form below with your manuscript details and upload your files.</p></div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div><h4>Editorial screening</h4><p>The handling editor checks scope, formatting, and originality within 5–7 business days.</p></div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div><h4>Peer review</h4><p>Manuscripts that pass screening are sent for double-blind review, typically completed within 6 weeks.</p></div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div><h4>Decision &amp; revision</h4><p>Authors receive a decision — accept, minor revision, major revision, or reject — with reviewer comments.</p></div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:40px;">Submission Form</h2>
+    <form class="stamp-form" onsubmit="event.preventDefault(); alert('This is a demo form — no data is sent. Connect it to your submission system to go live.');">
+      <label for="title">Manuscript Title</label>
+      <input id="title" type="text" required placeholder="Enter the full title of your manuscript">
+
+      <label for="author">Corresponding Author</label>
+      <input id="author" type="text" required placeholder="Full name">
+
+      <label for="email">Email Address</label>
+      <input id="email" type="email" required placeholder="you@institution.edu">
+
+      <label for="type">Article Type</label>
+      <select id="type">
+        <option>Research Article</option>
+        <option>Review Article</option>
+        <option>Technical Note</option>
+        <option>Short Communication</option>
+      </select>
+
+      <label for="abstract">Abstract</label>
+      <textarea id="abstract" placeholder="Paste your abstract here (150–250 words)"></textarea>
+
+      <label for="file">Manuscript File (.docx or .pdf)</label>
+      <input id="file" type="file">
+
+      <button class="btn brass" type="submit">Submit Manuscript</button>
+    </form>
+  </section>
+
+  <!-- ================= ARCHIVES ================= -->
+  <section class="page" id="archives">
+    <p class="kicker">Back Issues</p>
+    <h2 class="section-title">Archives</h2>
+    <p class="section-sub">Browse past volumes of the Meridian Journal of Applied Sciences.</p>
+
+    <div class="archive-row"><span class="vol">Volume 14, Issue 2</span><span class="meta">July 2026 · 6 articles</span></div>
+    <div class="archive-row"><span class="vol">Volume 14, Issue 1</span><span class="meta">April 2026 · 7 articles</span></div>
+    <div class="archive-row"><span class="vol">Volume 13, Issue 4</span><span class="meta">January 2026 · 5 articles</span></div>
+    <div class="archive-row"><span class="vol">Volume 13, Issue 3</span><span class="meta">October 2025 · 8 articles</span></div>
+    <div class="archive-row"><span class="vol">Volume 13, Issue 2</span><span class="meta">July 2025 · 6 articles</span></div>
+    <div class="archive-row"><span class="vol">Volume 13, Issue 1</span><span class="meta">April 2025 · 7 articles</span></div>
+    <div class="archive-row"><span class="vol">Volume 12 (Complete)</span><span class="meta">2024 · 26 articles</span></div>
+    <div class="archive-row"><span class="vol">Volume 11 (Complete)</span><span class="meta">2023 · 24 articles</span></div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="page" id="contact">
+    <p class="kicker">Get in Touch</p>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">For editorial, technical, or general inquiries.</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-card">
+          <h4>Editorial Office</h4>
+          <p>editorial@meridianjas.org<br>Response time: 2–3 business days</p>
+        </div>
+        <div class="contact-card">
+          <h4>Submission Support</h4>
+          <p>submissions@meridianjas.org<br>For technical issues with the submission form</p>
+        </div>
+        <div class="contact-card">
+          <h4>Permissions &amp; Reprints</h4>
+          <p>permissions@meridianjas.org</p>
+        </div>
+      </div>
+      <div>
+        <div class="contact-card">
+          <h4>Mailing Address</h4>
+          <p>Meridian Journal of Applied Sciences<br>Office of Scholarly Publishing<br>221 Fenwick Hall, Suite 4<br>Cedar Falls, IA 50613</p>
+        </div>
+        <div class="contact-card">
+          <h4>Office Hours</h4>
+          <p>Monday–Friday, 9:00 AM–5:00 PM (CST)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>Meridian Journal of Applied Sciences</strong> &nbsp;·&nbsp; ISSN 2589-3106 (Online)</p>
+  <p>© 2026 Meridian Journal of Applied Sciences. Articles published under CC BY 4.0.</p>
+  <p class="colophon">Set in Source Serif 4 &amp; Source Sans 3 — this portal is a demo template and can be connected to a live submission system.</p>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('nav button');
+  const pages = document.querySelectorAll('.page');
+  function showPage(id){
+    pages.forEach(p => p.classList.toggle('active', p.id === id));
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.page === id));
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  buttons.forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page)));
+</script>
+
+</body>
+</html>
